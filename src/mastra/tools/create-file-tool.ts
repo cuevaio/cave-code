@@ -8,9 +8,18 @@ export const createFileTool = createTool({
     absolutePath: z.string(),
     contents: z.string(),
   }),
+  outputSchema: z.object({
+    path: z.string(),
+    bytesWritten: z.number(),
+  }),
   execute: async ({ absolutePath, contents }) => {
     console.log(`Called tool create-file with args absolutePath=${absolutePath}`)
 
-    await Bun.write(absolutePath, contents)
+    const bytesWritten = await Bun.write(absolutePath, contents)
+
+    return {
+      path: absolutePath,
+      bytesWritten,
+    }
   },
 })

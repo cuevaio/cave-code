@@ -9,6 +9,10 @@ export const editFileTool = createTool({
     oldString: z.string(),
     newString: z.string()
   }),
+  outputSchema: z.object({
+    path: z.string(),
+    changed: z.boolean(),
+  }),
   execute: async ({ absolutePath, oldString, newString }) => {
     console.log(`Called tool edit-file with args absolutePath=${absolutePath}`)
 
@@ -18,5 +22,10 @@ export const editFileTool = createTool({
     const newText = oldText.replace(oldString, newString)
 
     await Bun.write(absolutePath, newText);
+
+    return {
+      path: absolutePath,
+      changed: newText !== oldText,
+    }
   },
 })
